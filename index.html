@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aymen Food – Fast Casual Dining</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Bebas+Neue&family=Cairo:wght@400;600;700;900&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #C0392B;
+  --red-dark: #96281b;
+  --red-light: #e74c3c;
+  --yellow: #E8B84B;
+  --yellow-dark: #c9951a;
+  --gray: #2C2C2C;
+  --gray-light: #3d3d3d;
+  --gray-bg: #1a1a1a;
+  --white: #F5F0E8;
+  --off-white: #EDE8DF;
+  --text-muted: #aaa;
+  --card-bg: #232323;
+  --border: rgba(255,255,255,0.07);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Montserrat',sans-serif;
+  background:var(--gray-bg);
+  color:var(--white);
+  overflow-x:hidden;
+}
+body.rtl{direction:rtl;font-family:'Cairo',sans-serif;}
+body.ltr{direction:ltr;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--gray-bg);}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:3px;}
+
+/* ====== NAV ====== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(26,26,26,0.97);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0 2rem;
+  height:70px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{
+  display:flex;align-items:center;gap:12px;
+  text-decoration:none;
+}
+.nav-logo img{height:44px;width:44px;object-fit:contain;}
+.nav-logo-text{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.6rem;
+  letter-spacing:2px;
+  background:linear-gradient(135deg,var(--red),var(--yellow));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.nav-links{
+  display:flex;align-items:center;gap:6px;
+  list-style:none;
+}
+.nav-links a{
+  color:var(--white);
+  text-decoration:none;
+  font-size:.82rem;font-weight:600;
+  letter-spacing:1px;text-transform:uppercase;
+  padding:8px 14px;
+  border-radius:6px;
+  transition:all .2s;
+  position:relative;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--yellow);}
+.nav-right{display:flex;align-items:center;gap:10px;}
+/* Language switcher */
+.lang-switcher{
+  display:flex;align-items:center;gap:4px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:4px;
+}
+.lang-btn{
+  padding:5px 10px;
+  border:none;
+  background:transparent;
+  color:var(--text-muted);
+  font-size:.75rem;font-weight:700;
+  cursor:pointer;border-radius:5px;
+  transition:all .2s;
+  font-family:inherit;
+}
+.lang-btn.active{background:var(--red);color:#fff;}
+.cart-btn{
+  position:relative;
+  background:var(--red);
+  border:none;
+  color:#fff;
+  width:44px;height:44px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:1.2rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+}
+.cart-btn:hover{background:var(--red-light);transform:scale(1.05);}
+.cart-count{
+  position:absolute;top:-6px;right:-6px;
+  background:var(--yellow);
+  color:var(--gray);
+  width:20px;height:20px;
+  border-radius:50%;
+  font-size:.65rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+}
+.account-btn{
+  background:rgba(255,255,255,0.07);
+  border:1px solid var(--border);
+  color:var(--white);
+  padding:8px 16px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:.8rem;font-weight:600;
+  transition:all .2s;
+  font-family:inherit;
+}
+.account-btn:hover{background:rgba(255,255,255,0.12);}
+
+/* HAMBURGER */
+.hamburger{
+  display:none;
+  flex-direction:column;gap:5px;
+  cursor:pointer;background:none;border:none;padding:4px;
+}
+.hamburger span{display:block;width:24px;height:2px;background:var(--white);border-radius:2px;transition:.3s;}
+
+/* ====== HERO ====== */
+#home{
+  min-height:100vh;
+  display:flex;align-items:center;
+  position:relative;
+  overflow:hidden;
+  padding-top:70px;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 70% at 70% 50%, rgba(192,57,43,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 50% at 20% 80%, rgba(232,184,75,0.1) 0%, transparent 50%),
+    linear-gradient(135deg,#0f0f0f 0%,#1a1a1a 50%,#151515 100%);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size:60px 60px;
+}
+.hero-content{
+  position:relative;z-index:2;
+  max-width:1300px;margin:0 auto;
+  padding:0 2rem;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:center;
+  width:100%;
+}
+.hero-text{}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(192,57,43,0.15);
+  border:1px solid rgba(192,57,43,0.3);
+  padding:6px 16px;
+  border-radius:50px;
+  font-size:.8rem;font-weight:700;
+  color:var(--yellow);
+  letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:1.5rem;
+}
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.5rem,6vw,5rem);
+  line-height:1.05;
+  font-weight:900;
+  margin-bottom:1.5rem;
+}
+.hero-title .line-red{color:var(--red);}
+.hero-title .line-yellow{color:var(--yellow);}
+.hero-desc{
+  color:var(--text-muted);
+  font-size:1rem;line-height:1.8;
+  max-width:480px;
+  margin-bottom:2.5rem;
+}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-primary{
+  background:linear-gradient(135deg,var(--red),var(--red-dark));
+  color:#fff;
+  padding:14px 32px;
+  border:none;border-radius:12px;
+  font-size:.9rem;font-weight:700;
+  cursor:pointer;
+  transition:all .25s;
+  text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:inherit;
+  box-shadow:0 8px 30px rgba(192,57,43,0.35);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(192,57,43,0.5);}
+.btn-secondary{
+  background:transparent;
+  color:var(--white);
+  padding:14px 32px;
+  border:1.5px solid rgba(255,255,255,0.2);
+  border-radius:12px;
+  font-size:.9rem;font-weight:700;
+  cursor:pointer;
+  transition:all .25s;
+  text-decoration:none;
+  font-family:inherit;
+}
+.btn-secondary:hover{border-color:var(--yellow);color:var(--yellow);}
+.hero-stats{
+  display:flex;gap:2rem;margin-top:3rem;
+}
+.stat-item{}
+.stat-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2.2rem;
+  color:var(--yellow);
+  line-height:1;
+}
+.stat-label{font-size:.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;}
+.hero-visual{
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-food-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  transform:perspective(800px) rotateY(-8deg);
+}
+.food-card-mini{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+  transition:transform .3s;
+}
+.food-card-mini:hover{transform:scale(1.03);}
+.food-card-mini:nth-child(2){margin-top:30px;}
+.food-card-mini:nth-child(4){margin-top:30px;}
+.food-img-placeholder{
+  width:100%;
+  height:140px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:3rem;
+  position:relative;overflow:hidden;
+}
+.food-img-placeholder::after{
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,0.5));
+}
+.food-card-mini-info{padding:10px 12px;}
+.food-card-mini-name{font-size:.8rem;font-weight:700;margin-bottom:2px;}
+.food-card-mini-price{font-size:.75rem;color:var(--yellow);font-weight:600;}
+
+/* FLOATING BADGE */
+.float-badge{
+  position:absolute;
+  background:linear-gradient(135deg,var(--yellow),var(--yellow-dark));
+  color:var(--gray);
+  padding:12px 18px;
+  border-radius:14px;
+  font-weight:800;
+  font-size:.85rem;
+  box-shadow:0 10px 30px rgba(232,184,75,0.4);
+  animation:float 3s ease-in-out infinite;
+}
+.float-badge.top-right{top:-20px;right:-20px;}
+.float-badge.bottom-left{bottom:20px;left:-30px;animation-delay:1.5s;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+/* ====== SECTIONS ====== */
+.section{padding:80px 0;}
+.container{max-width:1300px;margin:0 auto;padding:0 2rem;}
+.section-header{text-align:center;margin-bottom:4rem;}
+.section-label{
+  display:inline-block;
+  font-size:.75rem;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--yellow);
+  margin-bottom:1rem;
+}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,4vw,3rem);
+  font-weight:900;
+  line-height:1.1;
+}
+.section-title span{color:var(--red);}
+
+/* ====== OFFERS BANNER ====== */
+#offers{
+  background:linear-gradient(135deg,var(--red-dark) 0%,var(--red) 50%,#a93226 100%);
+  padding:60px 0;
+  position:relative;overflow:hidden;
+}
+#offers::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.offers-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;
+  position:relative;z-index:1;
+}
+.offer-card{
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:20px;
+  padding:2rem;
+  text-align:center;
+  transition:transform .3s;
+}
+.offer-card:hover{transform:translateY(-5px);}
+.offer-icon{font-size:3rem;margin-bottom:1rem;display:block;}
+.offer-title{font-size:1.3rem;font-weight:800;margin-bottom:.5rem;}
+.offer-desc{font-size:.85rem;opacity:.85;line-height:1.6;}
+.offer-badge{
+  display:inline-block;
+  background:var(--yellow);
+  color:var(--gray);
+  padding:4px 14px;
+  border-radius:50px;
+  font-size:.75rem;font-weight:800;
+  margin-top:1rem;
+}
+
+/* ====== MENU ====== */
+#menu{background:var(--gray-bg);}
+.menu-cats{
+  display:flex;gap:10px;flex-wrap:wrap;justify-content:center;
+  margin-bottom:3rem;
+}
+.cat-btn{
+  padding:10px 24px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);
+  color:var(--text-muted);
+  border-radius:50px;
+  cursor:pointer;
+  font-size:.82rem;font-weight:600;
+  transition:all .2s;
+  font-family:inherit;
+  display:flex;align-items:center;gap:6px;
+}
+.cat-btn:hover,.cat-btn.active{
+  background:var(--red);
+  border-color:var(--red);
+  color:#fff;
+  transform:translateY(-1px);
+}
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:1.5rem;
+}
+.menu-item{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:20px;
+  overflow:hidden;
+  transition:all .3s;
+  display:none;
+}
+.menu-item.visible{display:flex;flex-direction:column;}
+.menu-item:hover{transform:translateY(-4px);border-color:rgba(192,57,43,0.3);box-shadow:0 20px 50px rgba(0,0,0,0.4);}
+.item-img{
+  width:100%;height:200px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:4rem;
+  background:linear-gradient(135deg,#2a2a2a,#1e1e1e);
+  position:relative;overflow:hidden;
+  flex-shrink:0;
+}
+.item-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,0.6));
+}
+.item-body{padding:1.2rem;flex:1;display:flex;flex-direction:column;}
+.item-cat-tag{
+  font-size:.7rem;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--yellow);margin-bottom:.5rem;
+}
+.item-name{font-size:1rem;font-weight:700;margin-bottom:.4rem;line-height:1.3;}
+.item-desc{font-size:.8rem;color:var(--text-muted);line-height:1.6;margin-bottom:1rem;flex:1;}
+.item-size-row{
+  display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap;
+}
+.size-btn{
+  padding:5px 12px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);
+  color:var(--text-muted);
+  border-radius:6px;
+  cursor:pointer;
+  font-size:.75rem;font-weight:700;
+  transition:all .2s;
+  font-family:inherit;
+}
+.size-btn:hover,.size-btn.active{
+  background:rgba(232,184,75,0.15);
+  border-color:var(--yellow);
+  color:var(--yellow);
+}
+.item-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:auto;
+}
+.item-price{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.8rem;
+  color:var(--yellow);
+  line-height:1;
+}
+.add-to-cart{
+  background:var(--red);
+  color:#fff;
+  border:none;
+  padding:10px 18px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:.82rem;font-weight:700;
+  transition:all .2s;
+  display:flex;align-items:center;gap:6px;
+  font-family:inherit;
+}
+.add-to-cart:hover{background:var(--red-light);transform:scale(1.04);}
+
+/* ADDONS */
+.addons-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem;}
+.addon-btn{
+  padding:4px 10px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  color:var(--text-muted);
+  border-radius:5px;
+  cursor:pointer;
+  font-size:.7rem;font-weight:600;
+  transition:all .2s;
+  font-family:inherit;
+}
+.addon-btn.active{
+  background:rgba(192,57,43,0.15);
+  border-color:var(--red);
+  color:var(--red-light);
+}
+
+/* ====== CART DRAWER ====== */
+.cart-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.7);
+  z-index:2000;display:none;
+  backdrop-filter:blur(4px);
+}
+.cart-overlay.open{display:block;}
+.cart-drawer{
+  position:fixed;top:0;right:-420px;
+  width:420px;max-width:95vw;
+  height:100vh;
+  background:#1e1e1e;
+  border-left:1px solid var(--border);
+  z-index:2001;
+  transition:right .3s ease;
+  display:flex;flex-direction:column;
+}
+.cart-drawer.open{right:0;}
+body.rtl .cart-drawer{right:auto;left:-420px;border-left:none;border-right:1px solid var(--border);}
+body.rtl .cart-drawer.open{left:0;}
+.cart-header{
+  padding:1.5rem;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.cart-header h2{font-size:1.2rem;font-weight:800;}
+.cart-close{
+  background:rgba(255,255,255,0.07);border:none;
+  color:var(--white);width:36px;height:36px;border-radius:8px;
+  cursor:pointer;font-size:1.1rem;
+  display:flex;align-items:center;justify-content:center;
+}
+.cart-items{flex:1;overflow-y:auto;padding:1rem 1.5rem;}
+.cart-empty{text-align:center;padding:3rem 0;color:var(--text-muted);}
+.cart-empty-icon{font-size:4rem;display:block;margin-bottom:1rem;}
+.cart-item{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:1rem 0;border-bottom:1px solid var(--border);
+}
+.cart-item-emoji{
+  width:56px;height:56px;
+  background:var(--card-bg);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;flex-shrink:0;
+}
+.cart-item-info{flex:1;}
+.cart-item-name{font-size:.88rem;font-weight:700;margin-bottom:3px;}
+.cart-item-meta{font-size:.75rem;color:var(--text-muted);margin-bottom:6px;}
+.cart-item-qty{
+  display:flex;align-items:center;gap:8px;
+}
+.qty-btn{
+  background:rgba(255,255,255,0.08);border:none;
+  color:var(--white);width:26px;height:26px;border-radius:6px;
+  cursor:pointer;font-size:.9rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+.qty-num{font-size:.88rem;font-weight:700;min-width:20px;text-align:center;}
+.cart-item-price{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--yellow);}
+.cart-footer{
+  padding:1.5rem;
+  border-top:1px solid var(--border);
+}
+.cart-total-row{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:1rem;
+}
+.cart-total-label{font-size:.9rem;color:var(--text-muted);}
+.cart-total-val{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--yellow);}
+.checkout-btn{
+  width:100%;
+  background:linear-gradient(135deg,var(--red),var(--red-dark));
+  color:#fff;border:none;
+  padding:16px;
+  border-radius:14px;
+  font-size:1rem;font-weight:800;
+  cursor:pointer;
+  transition:all .2s;
+  font-family:inherit;
+}
+.checkout-btn:hover{box-shadow:0 8px 30px rgba(192,57,43,0.5);}
+
+/* ====== CHECKOUT MODAL ====== */
+.modal-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.85);
+  z-index:3000;
+  display:none;align-items:center;justify-content:center;
+  padding:1rem;
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:#1e1e1e;
+  border:1px solid var(--border);
+  border-radius:24px;
+  width:100%;max-width:560px;
+  max-height:90vh;overflow-y:auto;
+  padding:2rem;
+}
+.modal-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:2rem;
+}
+.modal-close{
+  background:rgba(255,255,255,0.07);border:none;
+  color:var(--white);width:36px;height:36px;border-radius:8px;
+  cursor:pointer;font-size:1.1rem;
+  display:flex;align-items:center;justify-content:center;
+}
+/* Steps */
+.checkout-steps{
+  display:flex;align-items:center;
+  margin-bottom:2rem;gap:4px;
+}
+.step{
+  display:flex;align-items:center;gap:8px;
+  flex:1;
+}
+.step-num{
+  width:30px;height:30px;
+  border-radius:50%;
+  border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;font-weight:800;
+  color:var(--text-muted);
+  flex-shrink:0;
+}
+.step.active .step-num{background:var(--red);border-color:var(--red);color:#fff;}
+.step.done .step-num{background:var(--yellow);border-color:var(--yellow);color:var(--gray);}
+.step-label{font-size:.75rem;font-weight:700;color:var(--text-muted);}
+.step.active .step-label,.step.done .step-label{color:var(--white);}
+.step-divider{flex:1;height:2px;background:var(--border);}
+.step.done~.step-divider{background:var(--yellow);}
+
+/* FORM */
+.form-group{margin-bottom:1.2rem;}
+.form-label{display:block;font-size:.8rem;font-weight:700;margin-bottom:.5rem;color:var(--text-muted);}
+.form-input{
+  width:100%;
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);
+  color:var(--white);
+  padding:12px 16px;
+  border-radius:10px;
+  font-size:.9rem;
+  font-family:inherit;
+  transition:all .2s;
+}
+.form-input:focus{outline:none;border-color:var(--red);background:rgba(255,255,255,0.08);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.form-btn{
+  width:100%;
+  background:var(--red);
+  color:#fff;border:none;
+  padding:14px;border-radius:12px;
+  font-size:.95rem;font-weight:800;
+  cursor:pointer;margin-top:1rem;
+  font-family:inherit;transition:all .2s;
+}
+.form-btn:hover{background:var(--red-light);}
+.back-btn{
+  background:transparent;border:1px solid var(--border);
+  color:var(--text-muted);
+  padding:14px;border-radius:12px;
+  font-size:.9rem;font-weight:700;
+  cursor:pointer;margin-top:.5rem;width:100%;
+  font-family:inherit;transition:all .2s;
+}
+.back-btn:hover{border-color:var(--white);color:var(--white);}
+/* Confirm success */
+.confirm-screen{text-align:center;padding:2rem 0;}
+.confirm-icon{font-size:4rem;display:block;margin-bottom:1rem;}
+.confirm-title{font-size:1.6rem;font-weight:800;color:var(--yellow);margin-bottom:.5rem;}
+.confirm-msg{color:var(--text-muted);line-height:1.7;font-size:.9rem;}
+.order-num{
+  display:inline-block;
+  background:rgba(232,184,75,0.1);
+  border:1px solid rgba(232,184,75,0.3);
+  color:var(--yellow);
+  padding:8px 20px;border-radius:8px;
+  font-weight:800;margin:1rem 0;
+}
+
+/* ====== AUTH MODAL ====== */
+.auth-tabs{display:flex;gap:4px;background:rgba(255,255,255,0.05);padding:4px;border-radius:10px;margin-bottom:1.5rem;}
+.auth-tab{
+  flex:1;text-align:center;
+  padding:10px;border-radius:8px;
+  background:transparent;border:none;
+  color:var(--text-muted);font-weight:700;
+  cursor:pointer;font-family:inherit;font-size:.88rem;
+  transition:all .2s;
+}
+.auth-tab.active{background:var(--red);color:#fff;}
+
+/* ====== ABOUT ====== */
+#about{
+  background:linear-gradient(135deg,#1a1a1a,#111);
+  position:relative;overflow:hidden;
+}
+#about::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 50% 80% at 90% 50%,rgba(232,184,75,0.06),transparent);
+}
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:center;
+  position:relative;z-index:1;
+}
+.about-text .section-label{text-align:left;}
+.about-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,4vw,2.8rem);
+  font-weight:900;
+  line-height:1.15;
+  margin-bottom:1.5rem;
+}
+.about-title span{color:var(--yellow);}
+.about-desc{color:var(--text-muted);line-height:1.9;margin-bottom:2rem;font-size:.95rem;}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.feature-item{
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius:12px;padding:1rem;
+}
+.feature-icon{font-size:1.6rem;margin-bottom:.5rem;display:block;}
+.feature-title{font-size:.85rem;font-weight:700;margin-bottom:.3rem;}
+.feature-desc{font-size:.75rem;color:var(--text-muted);}
+.about-visual{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.about-card{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:1.5rem;
+  text-align:center;
+}
+.about-card:nth-child(2){margin-top:24px;}
+.about-card:nth-child(4){margin-top:24px;}
+.about-card-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2.8rem;
+  color:var(--red);
+  line-height:1;
+}
+.about-card-label{font-size:.8rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;}
+
+/* ====== FOOTER ====== */
+footer{
+  background:#111;
+  border-top:1px solid var(--border);
+  padding:60px 0 30px;
+}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:3rem;margin-bottom:3rem;
+}
+.footer-brand .nav-logo-text{font-size:2rem;}
+.footer-brand p{color:var(--text-muted);font-size:.85rem;line-height:1.8;margin-top:1rem;max-width:280px;}
+.footer-social{display:flex;gap:10px;margin-top:1.5rem;}
+.social-btn{
+  width:38px;height:38px;
+  background:rgba(255,255,255,0.07);
+  border:1px solid var(--border);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;cursor:pointer;
+  transition:all .2s;text-decoration:none;
+}
+.social-btn:hover{background:var(--red);border-color:var(--red);}
+.footer-col h4{font-size:.9rem;font-weight:800;margin-bottom:1.2rem;color:var(--white);}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:.7rem;}
+.footer-col ul li a{color:var(--text-muted);text-decoration:none;font-size:.85rem;transition:color .2s;}
+.footer-col ul li a:hover{color:var(--yellow);}
+.footer-bottom{
+  border-top:1px solid var(--border);
+  padding-top:1.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+}
+.footer-copy{font-size:.8rem;color:var(--text-muted);}
+.footer-badges{display:flex;gap:8px;}
+.footer-badge{
+  padding:4px 12px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);
+  border-radius:6px;
+  font-size:.72rem;color:var(--text-muted);
+}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);
+  background:var(--card-bg);
+  border:1px solid rgba(232,184,75,0.3);
+  color:var(--yellow);
+  padding:12px 24px;border-radius:50px;
+  font-size:.88rem;font-weight:700;
+  z-index:9999;
+  transition:transform .3s;
+  white-space:nowrap;
+}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* MOBILE NAV */
+.mobile-nav{
+  position:fixed;top:70px;left:0;right:0;
+  background:#1a1a1a;
+  border-bottom:1px solid var(--border);
+  z-index:999;
+  padding:1.5rem 2rem;
+  display:none;
+  flex-direction:column;gap:1rem;
+}
+.mobile-nav.open{display:flex;}
+.mobile-nav a{
+  color:var(--white);text-decoration:none;
+  font-size:.9rem;font-weight:600;
+  padding:.5rem 0;
+  border-bottom:1px solid var(--border);
+}
+
+/* ====== RESPONSIVE ====== */
+@media(max-width:1024px){
+  .hero-content{grid-template-columns:1fr;gap:3rem;text-align:center;}
+  .hero-desc{max-width:100%;}
+  .hero-ctas{justify-content:center;}
+  .hero-stats{justify-content:center;}
+  .hero-visual{display:none;}
+  .about-grid{grid-template-columns:1fr;gap:3rem;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .offers-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .lang-switcher{order:-1;}
+  nav{padding:0 1rem;}
+  .container{padding:0 1rem;}
+  .menu-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:500px){
+  .menu-grid{grid-template-columns:1fr;}
+  .about-features{grid-template-columns:1fr;}
+  .about-visual{grid-template-columns:1fr;}
+}
+
+/* RTL ADJUSTMENTS */
+body.rtl .hero-text{text-align:right;}
+body.rtl .about-text .section-label{text-align:right;}
+body.rtl .about-desc{text-align:right;}
+body.rtl .about-title{text-align:right;}
+
+/* Scrolled nav */
+nav.scrolled{box-shadow:0 4px 20px rgba(0,0,0,0.5);}
+
+/* Animation */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+.fade-up{animation:fadeInUp .6s ease forwards;}
+.fade-up-2{animation:fadeInUp .6s .15s ease forwards;opacity:0;}
+.fade-up-3{animation:fadeInUp .6s .3s ease forwards;opacity:0;}
+
+/* Payment icons */
+.payment-icons{display:flex;gap:8px;flex-wrap:wrap;margin-top:1rem;}
+.pay-icon{
+  padding:6px 14px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);
+  border-radius:6px;
+  font-size:.75rem;font-weight:700;
+  color:var(--text-muted);
+}
+
+/* Account section in nav */
+.user-greeting{
+  font-size:.8rem;color:var(--yellow);font-weight:700;
+}
+</style>
+</head>
+<body class="ltr">
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#home" class="nav-logo">
+    <div style="width:44px;height:44px;background:linear-gradient(135deg,#1a1a1a,#2a2a2a);border-radius:10px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(192,57,43,0.4);">
+      <span style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;background:linear-gradient(135deg,#C0392B,#E8B84B);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">AF</span>
+    </div>
+    <span class="nav-logo-text">AYMEN FOOD</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home" class="active" data-i18n="nav_home">Home</a></li>
+    <li><a href="#menu" data-i18n="nav_menu">Menu</a></li>
+    <li><a href="#offers" data-i18n="nav_offers">Special Offers</a></li>
+    <li><a href="#about" data-i18n="nav_about">About Us</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn" onclick="setLang('ar')">ع</button>
+    </div>
+    <button class="account-btn" onclick="openAuth()" id="accountBtn" data-i18n="nav_account">My Account</button>
+    <button class="cart-btn" onclick="openCart()">
+      🛒
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="hamburger" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#home" onclick="toggleMobileNav()" data-i18n="nav_home">Home</a>
+  <a href="#menu" onclick="toggleMobileNav()" data-i18n="nav_menu">Menu</a>
+  <a href="#offers" onclick="toggleMobileNav()" data-i18n="nav_offers">Special Offers</a>
+  <a href="#about" onclick="toggleMobileNav()" data-i18n="nav_about">About Us</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge fade-up">🔥 <span data-i18n="hero_badge">Fast • Fresh • Flavourful</span></div>
+      <h1 class="hero-title fade-up-2">
+        <span data-i18n="hero_title1">Taste the</span><br>
+        <span class="line-red" data-i18n="hero_title2">Extraordinary</span><br>
+        <span class="line-yellow" data-i18n="hero_title3">Every Bite</span>
+      </h1>
+      <p class="hero-desc fade-up-3" data-i18n="hero_desc">Premium fast casual dining crafted for those who refuse to settle for ordinary. 40+ signature dishes, bold flavors, delivered hot.</p>
+      <div class="hero-ctas fade-up-3">
+        <a href="#menu" class="btn-primary">🍔 <span data-i18n="hero_cta1">Order Now</span></a>
+        <a href="#about" class="btn-secondary" data-i18n="hero_cta2">Discover More</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-num">40+</div><div class="stat-label" data-i18n="stat_dishes">Dishes</div></div>
+        <div class="stat-item"><div class="stat-num">4.9★</div><div class="stat-label" data-i18n="stat_rating">Rating</div></div>
+        <div class="stat-item"><div class="stat-num">30m</div><div class="stat-label" data-i18n="stat_delivery">Delivery</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-food-grid">
+        <div class="food-card-mini"><div class="food-img-placeholder">🍔</div><div class="food-card-mini-info"><div class="food-card-mini-name">Classic Burger</div><div class="food-card-mini-price">from $5.00</div></div></div>
+        <div class="food-card-mini"><div class="food-img-placeholder">🍕</div><div class="food-card-mini-info"><div class="food-card-mini-name">Signature Pizza</div><div class="food-card-mini-price">from $7.00</div></div></div>
+        <div class="food-card-mini"><div class="food-img-placeholder">🌮</div><div class="food-card-mini-info"><div class="food-card-mini-name">Lyonnais Tacos</div><div class="food-card-mini-price">from $7.00</div></div></div>
+        <div class="food-card-mini"><div class="food-img-placeholder">🍰</div><div class="food-card-mini-info"><div class="food-card-mini-name">Lava Cake</div><div class="food-card-mini-price">$5.50</div></div></div>
+      </div>
+      <div class="float-badge top-right">🎉 <span data-i18n="hero_float1">Free Delivery<br>Over $30</span></div>
+      <div class="float-badge bottom-left">⚡ <span data-i18n="hero_float2">30 Min<br>Guaranteed</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERS -->
+<section id="offers">
+  <div class="container">
+    <div class="offers-grid">
+      <div class="offer-card">
+        <span class="offer-icon">🎉</span>
+        <div class="offer-title" data-i18n="offer1_title">Student Deal</div>
+        <div class="offer-desc" data-i18n="offer1_desc">Show your student ID and get 15% off any order. Valid all week!</div>
+        <div class="offer-badge" data-i18n="offer1_badge">-15% OFF</div>
+      </div>
+      <div class="offer-card">
+        <span class="offer-icon">🚀</span>
+        <div class="offer-title" data-i18n="offer2_title">Free Delivery</div>
+        <div class="offer-desc" data-i18n="offer2_desc">Free delivery on all orders over $30. No code needed, automatically applied.</div>
+        <div class="offer-badge" data-i18n="offer2_badge">FREE SHIP</div>
+      </div>
+      <div class="offer-card">
+        <span class="offer-icon">👨‍👩‍👧‍👦</span>
+        <div class="offer-title" data-i18n="offer3_title">Family Bundle</div>
+        <div class="offer-desc" data-i18n="offer3_desc">2 Large Pizzas + 2 Burgers + 4 Drinks for only $45. Perfect for weekends!</div>
+        <div class="offer-badge" data-i18n="offer3_badge">SAVE $12</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label" data-i18n="menu_label">Our Menu</span>
+      <h2 class="section-title"><span data-i18n="menu_title1">Explore</span> <span data-i18n="menu_title2">40+ Dishes</span></h2>
+    </div>
+    <div class="menu-cats" id="menuCats"></div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <span class="section-label" data-i18n="about_label">Our Story</span>
+        <h2 class="about-title"><span data-i18n="about_title1">Crafted with</span> <span style="color:var(--red)" data-i18n="about_title2">Passion,</span><br><span data-i18n="about_title3">Served with</span> <span data-i18n="about_title4">Pride</span></h2>
+        <p class="about-desc" data-i18n="about_desc">Aymen Food was born from a simple belief: fast food can be extraordinary. We source the finest ingredients, craft every recipe in-house, and deliver an experience that makes every meal memorable. From students to families, we're here to serve you the best.</p>
+        <div class="about-features">
+          <div class="feature-item"><span class="feature-icon">🥩</span><div class="feature-title" data-i18n="feat1_t">Fresh Ingredients</div><div class="feature-desc" data-i18n="feat1_d">Sourced daily from local suppliers</div></div>
+          <div class="feature-item"><span class="feature-icon">⚡</span><div class="feature-title" data-i18n="feat2_t">Fast Service</div><div class="feature-desc" data-i18n="feat2_d">Ready in under 30 minutes</div></div>
+          <div class="feature-item"><span class="feature-icon">👨‍🍳</span><div class="feature-title" data-i18n="feat3_t">Expert Chefs</div><div class="feature-desc" data-i18n="feat3_d">Trained culinary professionals</div></div>
+          <div class="feature-item"><span class="feature-icon">💯</span><div class="feature-title" data-i18n="feat4_t">Guaranteed Quality</div><div class="feature-desc" data-i18n="feat4_d">100% satisfaction or money back</div></div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="about-card"><div class="about-card-num">5K+</div><div class="about-card-label" data-i18n="stat_happy">Happy Customers</div></div>
+        <div class="about-card"><div class="about-card-num">40+</div><div class="about-card-label" data-i18n="stat_items">Menu Items</div></div>
+        <div class="about-card"><div class="about-card-num">4.9</div><div class="about-card-label" data-i18n="stat_stars">Star Rating</div></div>
+        <div class="about-card"><div class="about-card-num">3yr</div><div class="about-card-label" data-i18n="stat_years">In Business</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo-text">AYMEN FOOD</div>
+        <p data-i18n="footer_desc">Fast casual dining crafted with passion. Premium ingredients, bold flavors, unmatched experience.</p>
+        <div class="footer-social">
+          <a class="social-btn" href="#">📘</a>
+          <a class="social-btn" href="#">📸</a>
+          <a class="social-btn" href="#">🐦</a>
+          <a class="social-btn" href="#">▶️</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_menu">Menu</h4>
+        <ul>
+          <li><a href="#" data-i18n="cat_burgers">Burgers</a></li>
+          <li><a href="#" data-i18n="cat_tacos">Tacos & Sandwiches</a></li>
+          <li><a href="#" data-i18n="cat_pizzas">Pizzas</a></li>
+          <li><a href="#" data-i18n="cat_sides">Sides & Salads</a></li>
+          <li><a href="#" data-i18n="cat_desserts">Desserts</a></li>
+          <li><a href="#" data-i18n="cat_drinks">Beverages</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_info">Information</h4>
+        <ul>
+          <li><a href="#about" data-i18n="nav_about">About Us</a></li>
+          <li><a href="#offers" data-i18n="nav_offers">Special Offers</a></li>
+          <li><a href="#" data-i18n="footer_privacy">Privacy Policy</a></li>
+          <li><a href="#" data-i18n="footer_terms">Terms of Service</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_contact">Contact</h4>
+        <ul>
+          <li><a href="#">📍 123 Food Street</a></li>
+          <li><a href="tel:+1234567890">📞 +1 234 567 890</a></li>
+          <li><a href="mailto:hello@aymenfood.com">✉️ hello@aymenfood.com</a></li>
+          <li><a href="#">🕐 <span data-i18n="footer_hours">Open 10am – 11pm</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Aymen Food. <span data-i18n="footer_rights">All rights reserved.</span></div>
+      <div class="footer-badges">
+        <div class="footer-badge">🔒 <span data-i18n="footer_secure">Secure Payment</span></div>
+        <div class="footer-badge">⚡ <span data-i18n="footer_fast">Fast Delivery</span></div>
+        <div class="footer-badge">💯 <span data-i18n="footer_quality">Quality Guaranteed</span></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h2>🛒 <span data-i18n="cart_title">Your Cart</span></h2>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <span class="cart-empty-icon">🛒</span>
+      <p data-i18n="cart_empty">Your cart is empty.<br>Add some delicious food!</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span class="cart-total-label" data-i18n="cart_total">Total:</span>
+      <span class="cart-total-val" id="cartTotal">$0.00</span>
+    </div>
+    <button class="checkout-btn" onclick="openCheckout()" data-i18n="cart_checkout">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 data-i18n="checkout_title">Checkout</h2>
+      <button class="modal-close" onclick="closeCheckout()">✕</button>
+    </div>
+    <div class="checkout-steps" id="checkoutSteps">
+      <div class="step active" id="step1El"><div class="step-num">1</div><div class="step-label" data-i18n="step_address">Address</div></div>
+      <div class="step-divider"></div>
+      <div class="step" id="step2El"><div class="step-num">2</div><div class="step-label" data-i18n="step_payment">Payment</div></div>
+      <div class="step-divider"></div>
+      <div class="step" id="step3El"><div class="step-num">3</div><div class="step-label" data-i18n="step_confirm">Confirm</div></div>
+    </div>
+    <div id="checkoutContent"></div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 data-i18n="auth_title">My Account</h2>
+      <button class="modal-close" onclick="closeAuth()">✕</button>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchAuth('login')" data-i18n="auth_login">Login</button>
+      <button class="auth-tab" onclick="switchAuth('signup')" data-i18n="auth_signup">Sign Up</button>
+    </div>
+    <div id="authContent"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ====== I18N ======
+const LANGS = {
+  en:{
+    nav_home:'Home',nav_menu:'Menu',nav_offers:'Special Offers',nav_about:'About Us',nav_account:'My Account',
+    hero_badge:'Fast • Fresh • Flavourful',
+    hero_title1:'Taste the',hero_title2:'Extraordinary',hero_title3:'Every Bite',
+    hero_desc:'Premium fast casual dining crafted for those who refuse to settle for ordinary. 40+ signature dishes, bold flavors, delivered hot.',
+    hero_cta1:'Order Now',hero_cta2:'Discover More',
+    stat_dishes:'Dishes',stat_rating:'Rating',stat_delivery:'Delivery',
+    hero_float1:'Free Delivery<br>Over $30',hero_float2:'30 Min<br>Guaranteed',
+    offer1_title:'Student Deal',offer1_desc:'Show your student ID and get 15% off any order. Valid all week!',offer1_badge:'-15% OFF',
+    offer2_title:'Free Delivery',offer2_desc:'Free delivery on all orders over $30. No code needed, automatically applied.',offer2_badge:'FREE SHIP',
+    offer3_title:'Family Bundle',offer3_desc:'2 Large Pizzas + 2 Burgers + 4 Drinks for only $45. Perfect for weekends!',offer3_badge:'SAVE $12',
+    menu_label:'Our Menu',menu_title1:'Explore',menu_title2:'40+ Dishes',
+    cat_all:'All',cat_burgers:'🍔 Burgers',cat_tacos:'🌮 Tacos',cat_pizzas:'🍕 Pizzas',cat_sides:'🍟 Sides',cat_desserts:'🍰 Desserts',cat_drinks:'🥤 Drinks',
+    about_label:'Our Story',about_title1:'Crafted with',about_title2:'Passion,',about_title3:'Served with',about_title4:'Pride',
+    about_desc:'Aymen Food was born from a simple belief: fast food can be extraordinary. We source the finest ingredients, craft every recipe in-house, and deliver an experience that makes every meal memorable.',
+    feat1_t:'Fresh Ingredients',feat1_d:'Sourced daily from local suppliers',
+    feat2_t:'Fast Service',feat2_d:'Ready in under 30 minutes',
+    feat3_t:'Expert Chefs',feat3_d:'Trained culinary professionals',
+    feat4_t:'Guaranteed Quality',feat4_d:'100% satisfaction or money back',
+    stat_happy:'Happy Customers',stat_items:'Menu Items',stat_stars:'Star Rating',stat_years:'In Business',
+    footer_desc:'Fast casual dining crafted with passion.',footer_menu:'Menu',footer_info:'Information',footer_contact:'Contact',
+    footer_privacy:'Privacy Policy',footer_terms:'Terms of Service',footer_hours:'Open 10am – 11pm',
+    footer_rights:'All rights reserved.',footer_secure:'Secure Payment',footer_fast:'Fast Delivery',footer_quality:'Quality Guaranteed',
+    cart_title:'Your Cart',cart_empty:'Your cart is empty.\nAdd some delicious food!',cart_total:'Total:',cart_checkout:'Proceed to Checkout →',
+    checkout_title:'Checkout',step_address:'Address',step_payment:'Payment',step_confirm:'Confirm',
+    auth_title:'My Account',auth_login:'Login',auth_signup:'Sign Up',
+    size_s:'Small',size_m:'Medium',size_l:'Large',size_one:'One Size',
+    addon_label:'Add-ons:',
+    add_cart:'Add to Cart',
+    toast_added:'Added to cart!',
+    form_name:'Full Name',form_email:'Email',form_phone:'Phone',form_address:'Delivery Address',form_city:'City',form_zip:'Zip Code',
+    form_next:'Continue →',form_back:'← Back',form_place:'Place Order',
+    pay_card:'Credit / Debit Card',pay_card_num:'Card Number',pay_expiry:'Expiry',pay_cvv:'CVV',
+    confirm_title:'Order Placed! 🎉',confirm_msg:'Thank you for your order! We\'re preparing your food now. Estimated delivery: 25–35 minutes.',
+    order_label:'Order #',go_home:'Back to Menu',
+    welcome:'Welcome back',logged_in:'Logged in as',logout:'Logout',
+    login_email:'Email',login_pass:'Password',login_btn:'Login',
+    signup_name:'Full Name',signup_email:'Email',signup_pass:'Password',signup_btn:'Create Account',
+    notes:'Notes (optional):',
+  },
+  fr:{
+    nav_home:'Accueil',nav_menu:'Menu',nav_offers:'Offres Spéciales',nav_about:'À Propos',nav_account:'Mon Compte',
+    hero_badge:'Rapide • Frais • Savoureux',
+    hero_title1:'Découvrez le',hero_title2:'Goût Exquis',hero_title3:'À Chaque Bouchée',
+    hero_desc:'Restauration décontractée haut de gamme, conçue pour ceux qui refusent l\'ordinaire. Plus de 40 plats signature, des saveurs audacieuses, livrés chauds.',
+    hero_cta1:'Commander',hero_cta2:'En savoir plus',
+    stat_dishes:'Plats',stat_rating:'Note',stat_delivery:'Livraison',
+    hero_float1:'Livraison Gratuite<br>Dès 30$',hero_float2:'30 Min<br>Garantie',
+    offer1_title:'Offre Étudiant',offer1_desc:'Montrez votre carte étudiante et obtenez 15% de réduction sur toute commande. Valable toute la semaine !',offer1_badge:'-15% REMISE',
+    offer2_title:'Livraison Gratuite',offer2_desc:'Livraison gratuite pour toute commande supérieure à 30$. Aucun code requis.',offer2_badge:'LIVRAISON OFFERTE',
+    offer3_title:'Pack Famille',offer3_desc:'2 Grandes Pizzas + 2 Burgers + 4 Boissons pour seulement 45$. Parfait pour les week-ends !',offer3_badge:'ÉCONOMISEZ 12$',
+    menu_label:'Notre Menu',menu_title1:'Découvrez',menu_title2:'40+ Plats',
+    cat_all:'Tout',cat_burgers:'🍔 Burgers',cat_tacos:'🌮 Tacos',cat_pizzas:'🍕 Pizzas',cat_sides:'🍟 Accomp.',cat_desserts:'🍰 Desserts',cat_drinks:'🥤 Boissons',
+    about_label:'Notre Histoire',about_title1:'Créé avec',about_title2:'Passion,',about_title3:'Servi avec',about_title4:'Fierté',
+    about_desc:'Aymen Food est né d\'une conviction simple : la restauration rapide peut être extraordinaire. Nous sélectionnons les meilleurs ingrédients et créons chaque recette maison.',
+    feat1_t:'Ingrédients Frais',feat1_d:'Approvisionnés quotidiennement',
+    feat2_t:'Service Rapide',feat2_d:'Prêt en moins de 30 minutes',
+    feat3_t:'Chefs Experts',feat3_d:'Professionnels formés',
+    feat4_t:'Qualité Garantie',feat4_d:'100% satisfait ou remboursé',
+    stat_happy:'Clients Satisfaits',stat_items:'Articles au Menu',stat_stars:'Note Étoiles',stat_years:'Années d\'Expérience',
+    footer_desc:'Restauration décontractée préparée avec passion.',footer_menu:'Menu',footer_info:'Informations',footer_contact:'Contact',
+    footer_privacy:'Politique de Confidentialité',footer_terms:'Conditions d\'Utilisation',footer_hours:'Ouvert 10h – 23h',
+    footer_rights:'Tous droits réservés.',footer_secure:'Paiement Sécurisé',footer_fast:'Livraison Rapide',footer_quality:'Qualité Garantie',
+    cart_title:'Votre Panier',cart_empty:'Votre panier est vide.\nAjoutez de délicieux plats !',cart_total:'Total :',cart_checkout:'Passer à la Caisse →',
+    checkout_title:'Paiement',step_address:'Adresse',step_payment:'Paiement',step_confirm:'Confirmation',
+    auth_title:'Mon Compte',auth_login:'Connexion',auth_signup:'Inscription',
+    size_s:'Petit',size_m:'Moyen',size_l:'Grand',size_one:'Taille Unique',
+    addon_label:'Suppléments :',add_cart:'Ajouter au Panier',toast_added:'Ajouté au panier !',
+    form_name:'Nom complet',form_email:'E-mail',form_phone:'Téléphone',form_address:'Adresse de livraison',form_city:'Ville',form_zip:'Code postal',
+    form_next:'Continuer →',form_back:'← Retour',form_place:'Passer la Commande',
+    pay_card:'Carte Bancaire',pay_card_num:'Numéro de Carte',pay_expiry:'Expiration',pay_cvv:'CVV',
+    confirm_title:'Commande Passée ! 🎉',confirm_msg:'Merci pour votre commande ! Nous la préparons maintenant. Livraison estimée : 25–35 minutes.',
+    order_label:'Commande N°',go_home:'Retour au Menu',
+    welcome:'Bon retour',logged_in:'Connecté en tant que',logout:'Déconnexion',
+    login_email:'E-mail',login_pass:'Mot de passe',login_btn:'Connexion',
+    signup_name:'Nom complet',signup_email:'E-mail',signup_pass:'Mot de passe',signup_btn:'Créer un Compte',
+    notes:'Notes (optionnel) :',
+  },
+  ar:{
+    nav_home:'الرئيسية',nav_menu:'القائمة',nav_offers:'العروض الخاصة',nav_about:'من نحن',nav_account:'حسابي',
+    hero_badge:'سريع • طازج • لذيذ',
+    hero_title1:'تذوّق',hero_title2:'اللذّة الاستثنائية',hero_title3:'في كل لقمة',
+    hero_desc:'مطعم راقٍ للوجبات السريعة، مصنوع لمن يرفضون العادي. أكثر من 40 طبقًا مميزًا، نكهات جريئة، تُسلَّم ساخنة.',
+    hero_cta1:'اطلب الآن',hero_cta2:'اكتشف المزيد',
+    stat_dishes:'طبقًا',stat_rating:'التقييم',stat_delivery:'توصيل',
+    hero_float1:'توصيل مجاني<br>فوق 30$',hero_float2:'30 دقيقة<br>مضمونة',
+    offer1_title:'عرض الطلاب',offer1_desc:'أرِ بطاقتك الطلابية واحصل على خصم 15% على أي طلب. ساري طوال الأسبوع!',offer1_badge:'خصم 15%',
+    offer2_title:'توصيل مجاني',offer2_desc:'توصيل مجاني لجميع الطلبات التي تتجاوز 30$. لا حاجة لكود، يُطبَّق تلقائيًا.',offer2_badge:'شحن مجاني',
+    offer3_title:'باقة العائلة',offer3_desc:'بيتزا كبيرة + 2 برغر + 4 مشروبات بـ45$ فقط. مثالية لعطلة نهاية الأسبوع!',offer3_badge:'وفّر 12$',
+    menu_label:'قائمتنا',menu_title1:'استكشف',menu_title2:'أكثر من 40 طبقًا',
+    cat_all:'الكل',cat_burgers:'🍔 برغر',cat_tacos:'🌮 تاكو',cat_pizzas:'🍕 بيتزا',cat_sides:'🍟 جوانب',cat_desserts:'🍰 حلويات',cat_drinks:'🥤 مشروبات',
+    about_label:'قصّتنا',about_title1:'مصنوع بـ',about_title2:'شغف،',about_title3:'مُقدَّم بـ',about_title4:'فخر',
+    about_desc:'وُلد أيمن فود من اعتقاد بسيط: الوجبات السريعة يمكن أن تكون استثنائية. نختار أجود المكوّنات ونحضّر كل وصفة بأيدينا.',
+    feat1_t:'مكوّنات طازجة',feat1_d:'يوميًا من موردين محليين',
+    feat2_t:'خدمة سريعة',feat2_d:'جاهز في أقل من 30 دقيقة',
+    feat3_t:'طهاة محترفون',feat3_d:'كوادر مُدرَّبة',
+    feat4_t:'جودة مضمونة',feat4_d:'100% رضا أو استرداد الأموال',
+    stat_happy:'عميل سعيد',stat_items:'عنصر في القائمة',stat_stars:'تقييم النجوم',stat_years:'سنوات خبرة',
+    footer_desc:'مطعم وجبات سريعة مصنوع بشغف.',footer_menu:'القائمة',footer_info:'معلومات',footer_contact:'تواصل معنا',
+    footer_privacy:'سياسة الخصوصية',footer_terms:'شروط الخدمة',footer_hours:'مفتوح 10ص – 11م',
+    footer_rights:'جميع الحقوق محفوظة.',footer_secure:'دفع آمن',footer_fast:'توصيل سريع',footer_quality:'جودة مضمونة',
+    cart_title:'سلّة المشتريات',cart_empty:'سلّتك فارغة.\nأضف بعض الأطعمة اللذيذة!',cart_total:'المجموع:',cart_checkout:'إتمام الطلب →',
+    checkout_title:'إتمام الطلب',step_address:'العنوان',step_payment:'الدفع',step_confirm:'التأكيد',
+    auth_title:'حسابي',auth_login:'تسجيل الدخول',auth_signup:'إنشاء حساب',
+    size_s:'صغير',size_m:'متوسط',size_l:'كبير',size_one:'مقاس واحد',
+    addon_label:'إضافات:',add_cart:'أضف للسلّة',toast_added:'تمّت الإضافة للسلّة!',
+    form_name:'الاسم الكامل',form_email:'البريد الإلكتروني',form_phone:'الهاتف',form_address:'عنوان التوصيل',form_city:'المدينة',form_zip:'الرمز البريدي',
+    form_next:'متابعة →',form_back:'← رجوع',form_place:'تأكيد الطلب',
+    pay_card:'بطاقة ائتمانية',pay_card_num:'رقم البطاقة',pay_expiry:'تاريخ الانتهاء',pay_cvv:'رمز الأمان',
+    confirm_title:'تمّ الطلب! 🎉',confirm_msg:'شكرًا لطلبك! نحن نحضّر طعامك الآن. وقت التوصيل المتوقع: 25–35 دقيقة.',
+    order_label:'طلب رقم',go_home:'العودة للقائمة',
+    welcome:'مرحبًا بعودتك',logged_in:'مسجّل دخولك بـ',logout:'تسجيل الخروج',
+    login_email:'البريد الإلكتروني',login_pass:'كلمة المرور',login_btn:'تسجيل الدخول',
+    signup_name:'الاسم الكامل',signup_email:'البريد الإلكتروني',signup_pass:'كلمة المرور',signup_btn:'إنشاء الحساب',
+    notes:'ملاحظات (اختياري):',
+  }
+};
+
+let currentLang = 'en';
+let currentUser = null;
+let cart = [];
+let checkoutStep = 1;
+
+const ADDONS = {
+  en:['Extra Cheese +$1','Extra Sauce +$0.5','Jalapeños +$0.5','Bacon +$1.5','Avocado +$1'],
+  fr:['Fromage Supplémentaire +1$','Sauce Supplémentaire +0.5$','Jalapeños +0.5$','Bacon +1.5$','Avocat +1$'],
+  ar:['جبن إضافي +1$','صوص إضافي +0.5$','هالبينيو +0.5$','بيكون +1.5$','أفوكادو +1$']
+};
+
+const MENU = [
+  // BURGERS
+  {id:1,cat:'burgers',emoji:'🍔',name:{en:'Classic Aymen Burger',fr:'Burger Classic Aymen',ar:'برغر أيمن الكلاسيكي'},desc:{en:'Single patty, lettuce, tomato, special sauce',fr:'Galette unique, laitue, tomate, sauce maison',ar:'شريحة لحم، خس، طماطم، صوص خاص'},sizes:{S:5,M:7,L:9}},
+  {id:2,cat:'burgers',emoji:'🍔',name:{en:'Double Cheese Explosion',fr:'Double Explosion Fromage',ar:'انفجار الجبن المزدوج'},desc:{en:'Two patties, triple cheese',fr:'Deux galettes, triple fromage',ar:'شريحتا لحم، ثلاثة أنواع جبن'},sizes:{M:8.5,L:11}},
+  {id:3,cat:'burgers',emoji:'🌶️',name:{en:'Spicy Zinger',fr:'Zinger Épicé',ar:'زينغر حار'},desc:{en:'Crispy chicken, jalapeños, spicy mayo',fr:'Poulet croustillant, jalapeños, mayo épicée',ar:'دجاج مقرمش، هالبينيو، مايونيز حار'},sizes:{S:6,M:8}},
+  {id:4,cat:'burgers',emoji:'🍖',name:{en:'BBQ Smokehouse',fr:'Smokehouse BBQ',ar:'بي بي كيو سموكهاوس'},desc:{en:'Beef patty, onion rings, BBQ sauce',fr:'Galette de bœuf, rondelles d\'oignons, sauce BBQ',ar:'شريحة لحم بقري، حلقات بصل، صوص بي بي كيو'},sizes:{M:9,L:12}},
+  {id:5,cat:'burgers',emoji:'🥑',name:{en:'Veggie Delight',fr:'Délice Végétarien',ar:'البرغر النباتي'},desc:{en:'Plant-based patty with avocado',fr:'Galette végétale à l\'avocat',ar:'شريحة نباتية مع أفوكادو'},sizes:{'One':7.5}},
+  {id:6,cat:'burgers',emoji:'🍄',name:{en:'Mushroom Swiss',fr:'Burger Champignon Suisse',ar:'برغر فطر سويسري'},desc:{en:'Beef patty, sautéed mushrooms, swiss cheese',fr:'Bœuf, champignons sautés, fromage suisse',ar:'لحم بقري، فطر محمر، جبن سويسري'},sizes:{M:8.5,L:10.5}},
+  {id:7,cat:'burgers',emoji:'🍗',name:{en:'Chicken Royal',fr:'Royal Poulet',ar:'رويال دجاج'},desc:{en:'Grilled chicken breast, honey mustard',fr:'Poitrine de poulet grillée, moutarde au miel',ar:'صدر دجاج مشوي، خردل بالعسل'},sizes:{S:6.5,M:8.5}},
+  {id:8,cat:'burgers',emoji:'👾',name:{en:'The Monster',fr:'Le Monstre',ar:'الوحش'},desc:{en:'3 patties, egg, bacon, extra cheese',fr:'3 galettes, œuf, bacon, fromage extra',ar:'3 شرائح لحم، بيض، بيكون، جبن إضافي'},sizes:{L:15}},
+  // TACOS
+  {id:9,cat:'tacos',emoji:'🌯',name:{en:'Le Lyonnais Tacos',fr:'Tacos Lyonnais',ar:'تاكو ليوناي'},desc:{en:'Minced meat, cheesy sauce, fries inside',fr:'Viande hachée, sauce fromagère, frites à l\'intérieur',ar:'لحم مفروم، صوص جبن، بطاطس فريت بالداخل'},sizes:{M:7,L:10}},
+  {id:10,cat:'tacos',emoji:'🌮',name:{en:'Mixed Tacos',fr:'Tacos Mixte',ar:'تاكو مشكّل'},desc:{en:'Chicken + Beef + Merguez',fr:'Poulet + Bœuf + Merguez',ar:'دجاج + لحم بقري + مرقيز'},sizes:{L:12}},
+  {id:11,cat:'tacos',emoji:'🥩',name:{en:'Philly Cheesesteak',fr:'Cheesesteak Philly',ar:'تشيز ستيك فيلي'},desc:{en:'Thinly sliced beef, peppers, melted cheese',fr:'Bœuf émincé, poivrons, fromage fondu',ar:'شرائح لحم رفيعة، فلفل، جبن مذاب'},sizes:{'One':9.5}},
+  {id:12,cat:'tacos',emoji:'🫔',name:{en:'Crispy Wrap',fr:'Wrap Croustillant',ar:'راب مقرمش'},desc:{en:'Chicken strips, ranch dressing, tortilla',fr:'Lamelles de poulet, sauce ranch, tortilla',ar:'شرائح دجاج، صوص رانش، تورتيا'},sizes:{S:5,M:7.5}},
+  {id:13,cat:'tacos',emoji:'🥪',name:{en:'Club Sandwich',fr:'Club Sandwich',ar:'كلوب ساندويتش'},desc:{en:'Turkey, egg, tomato, mayo',fr:'Dinde, œuf, tomate, mayo',ar:'ديك رومي، بيض، طماطم، مايونيز'},sizes:{M:6.5}},
+  // PIZZAS
+  {id:14,cat:'pizzas',emoji:'🍕',name:{en:'Margherita',fr:'Margherita',ar:'مارغريتا'},desc:{en:'Tomato sauce, mozzarella, basil',fr:'Sauce tomate, mozzarella, basilic',ar:'صوص طماطم، موزاريلا، ريحان'},sizes:{S:7,M:10,L:13}},
+  {id:15,cat:'pizzas',emoji:'🍕',name:{en:'Pepperoni Passion',fr:'Passion Pepperoni',ar:'بيتزا البيبروني'},desc:{en:'Loaded with pepperoni',fr:'Garnie de pepperoni',ar:'محشوة بالبيبروني'},sizes:{M:12,L:16}},
+  {id:16,cat:'pizzas',emoji:'🦐',name:{en:'Seafood Special',fr:'Spéciale Fruits de Mer',ar:'بيتزا المأكولات البحرية'},desc:{en:'Shrimp, calamari, garlic butter',fr:'Crevettes, calamars, beurre à l\'ail',ar:'جمبري، حبار، زبدة الثوم'},sizes:{M:14,L:19}},
+  {id:17,cat:'pizzas',emoji:'🍗',name:{en:'BBQ Chicken Pizza',fr:'Pizza Poulet BBQ',ar:'بيتزا دجاج بي بي كيو'},desc:{en:'Grilled chicken, red onions',fr:'Poulet grillé, oignons rouges',ar:'دجاج مشوي، بصل أحمر'},sizes:{M:11,L:15}},
+  {id:18,cat:'pizzas',emoji:'🧀',name:{en:'Four Cheese',fr:'Quatre Fromages',ar:'أربعة أجبان'},desc:{en:'Mozzarella, cheddar, blue cheese, parmesan',fr:'Mozzarella, cheddar, roquefort, parmesan',ar:'موزاريلا، شيدر، بلو تشيز، بارميزان'},sizes:{M:12}},
+  {id:19,cat:'pizzas',emoji:'🥦',name:{en:'Vegetarian Garden',fr:'Jardin Végétarien',ar:'بيتزا الخضروات'},desc:{en:'Peppers, olives, corn, mushrooms',fr:'Poivrons, olives, maïs, champignons',ar:'فلفل، زيتون، ذرة، فطر'},sizes:{M:10,L:14}},
+  {id:20,cat:'pizzas',emoji:'⭐',name:{en:'Aymen Signature Pizza',fr:'Pizza Signature Aymen',ar:'بيتزا أيمن المميزة'},desc:{en:'Meatballs, honey drizzle, chili flakes',fr:'Boulettes de viande, filet de miel, flocons de piment',ar:'كفتة، رذاذ عسل، رقائق شيلي'},sizes:{L:17}},
+  // SIDES
+  {id:21,cat:'sides',emoji:'🍟',name:{en:'Classic Fries',fr:'Frites Classiques',ar:'بطاطس كلاسيكية'},desc:{en:'Golden crispy french fries',fr:'Frites dorées croustillantes',ar:'بطاطس مقلية ذهبية مقرمشة'},sizes:{S:2,M:3.5}},
+  {id:22,cat:'sides',emoji:'🧀',name:{en:'Cheesy Loaded Fries',fr:'Frites Chargées au Fromage',ar:'بطاطس بالجبن المحمل'},desc:{en:'With bacon bits and chives',fr:'Avec lardons et ciboulette',ar:'مع قطع بيكون وكراث'},sizes:{M:5.5}},
+  {id:23,cat:'sides',emoji:'🧆',name:{en:'Mozzarella Sticks',fr:'Bâtonnets de Mozzarella',ar:'أصابع الموزاريلا'},desc:{en:'6 pieces with marinara sauce',fr:'6 pièces avec sauce marinara',ar:'6 قطع مع صوص مارينارا'},sizes:{'One':6}},
+  {id:24,cat:'sides',emoji:'🍗',name:{en:'Chicken Wings',fr:'Ailes de Poulet',ar:'أجنحة دجاج'},desc:{en:'BBQ or Buffalo sauce',fr:'Sauce BBQ ou Buffalo',ar:'صوص بي بي كيو أو بافالو'},sizes:{'6pc':7,'12pc':12}},
+  {id:25,cat:'sides',emoji:'🧅',name:{en:'Onion Rings',fr:'Rondelles d\'Oignons',ar:'حلقات البصل'},desc:{en:'10 crispy onion rings',fr:'10 rondelles d\'oignons croustillantes',ar:'10 حلقات بصل مقرمشة'},sizes:{'One':4.5}},
+  {id:26,cat:'sides',emoji:'🥗',name:{en:'Caesar Salad',fr:'Salade César',ar:'سلطة قيصر'},desc:{en:'Grilled chicken, croutons, parmesan',fr:'Poulet grillé, croûtons, parmesan',ar:'دجاج مشوي، خبز محمص، بارميزان'},sizes:{'One':8}},
+  {id:27,cat:'sides',emoji:'🫒',name:{en:'Greek Salad',fr:'Salade Grecque',ar:'السلطة اليونانية'},desc:{en:'Feta, olives, cucumber',fr:'Feta, olives, concombre',ar:'جبنة فيتا، زيتون، خيار'},sizes:{'One':7.5}},
+  {id:28,cat:'sides',emoji:'🍗',name:{en:'Chicken Nuggets',fr:'Nuggets de Poulet',ar:'ناغيتس دجاج'},desc:{en:'Golden fried nuggets',fr:'Nuggets dorés frits',ar:'ناغيتس دجاج ذهبية'},sizes:{'6pc':4,'10pc':6.5}},
+  // DESSERTS
+  {id:29,cat:'desserts',emoji:'🍫',name:{en:'Chocolate Lava Cake',fr:'Fondant au Chocolat',ar:'كيكة الشوكولاتة البركانية'},desc:{en:'With vanilla ice cream',fr:'Avec glace à la vanille',ar:'مع آيس كريم فانيليا'},sizes:{'One':5.5}},
+  {id:30,cat:'desserts',emoji:'🍰',name:{en:'New York Cheesecake',fr:'Cheesecake New-Yorkais',ar:'تشيز كيك نيويورك'},desc:{en:'Raspberry topping',fr:'Nappé de framboise',ar:'مع صوص توت العليق'},sizes:{'One':6}},
+  {id:31,cat:'desserts',emoji:'🥞',name:{en:'Nutella Crepe',fr:'Crêpe Nutella',ar:'كريب نوتيلا'},desc:{en:'With banana or strawberry',fr:'Avec banane ou fraise',ar:'مع موز أو فراولة'},sizes:{'One':5}},
+  {id:32,cat:'desserts',emoji:'🧇',name:{en:'Waffle Delight',fr:'Délice de Gaufre',ar:'واجل مبهج'},desc:{en:'Maple syrup and berries',fr:'Sirop d\'érable et baies',ar:'شراب القيقب والتوت'},sizes:{'One':6.5}},
+  // DRINKS
+  {id:33,cat:'drinks',emoji:'🥤',name:{en:'Coca-Cola / Sprite / Fanta',fr:'Coca-Cola / Sprite / Fanta',ar:'كوكا كولا / سبرايت / فانتا'},desc:{en:'Ice cold sodas',fr:'Sodas bien glacés',ar:'مشروبات غازية مثلجة'},sizes:{'Can':1.5,'1L':3}},
+  {id:34,cat:'drinks',emoji:'🍊',name:{en:'Fresh Orange Juice',fr:'Jus d\'Orange Frais',ar:'عصير برتقال طازج'},desc:{en:'Freshly squeezed every day',fr:'Pressé frais chaque jour',ar:'يُعصر طازجًا كل يوم'},sizes:{'One':3.5}},
+  {id:35,cat:'drinks',emoji:'🍓',name:{en:'Strawberry Milkshake',fr:'Milkshake Fraise',ar:'ميلك شيك الفراولة'},desc:{en:'Rich and creamy strawberry shake',fr:'Milkshake onctueux à la fraise',ar:'شيك فراولة كريمي وغني'},sizes:{'One':4.5}},
+  {id:36,cat:'drinks',emoji:'🍦',name:{en:'Oreo Freakshake',fr:'Freakshake Oreo',ar:'فريكشيك أوريو'},desc:{en:'Chocolate, oreo, whipped cream',fr:'Chocolat, oreo, crème fouettée',ar:'شوكولاتة، أوريو، كريمة مخفوقة'},sizes:{'One':6}},
+  {id:37,cat:'drinks',emoji:'☕',name:{en:'Iced Coffee',fr:'Café Glacé',ar:'قهوة مثلجة'},desc:{en:'Caramel or Vanilla flavour',fr:'Arôme caramel ou vanille',ar:'نكهة كراميل أو فانيليا'},sizes:{'One':4}},
+  {id:38,cat:'drinks',emoji:'💧',name:{en:'Mineral Water',fr:'Eau Minérale',ar:'ماء معدني'},desc:{en:'Pure and refreshing',fr:'Pure et rafraîchissante',ar:'نقي ومنعش'},sizes:{'Small':1}},
+  {id:39,cat:'drinks',emoji:'🍃',name:{en:'Lemon Mint Mojito',fr:'Mojito Citron Menthe',ar:'موهيتو ليمون ونعناع'},desc:{en:'Fresh lemon mint mocktail',fr:'Mocktail citron menthe fraîche',ar:'موكتيل ليمون ونعناع منعش'},sizes:{'One':4.5}},
+  {id:40,cat:'drinks',emoji:'☕',name:{en:'Hot Chocolate',fr:'Chocolat Chaud',ar:'شوكولاتة ساخنة'},desc:{en:'With marshmallows',fr:'Avec des chamallows',ar:'مع مارشميلو'},sizes:{'One':3.5}},
+];
+
+// CATEGORIES
+const CATS = ['all','burgers','tacos','pizzas','sides','desserts','drinks'];
+const CAT_KEYS = {
+  all:'cat_all',burgers:'cat_burgers',tacos:'cat_tacos',
+  pizzas:'cat_pizzas',sides:'cat_sides',desserts:'cat_desserts',drinks:'cat_drinks'
+};
+
+let selectedCat = 'all';
+
+function t(key){return LANGS[currentLang][key]||key;}
+
+function setLang(lang){
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.body.classList.remove('rtl','ltr');
+  document.body.classList.add(lang==='ar'?'rtl':'ltr');
+  document.querySelectorAll('.lang-btn').forEach(b=>{
+    b.classList.toggle('active',b.textContent.trim()===(lang==='en'?'EN':lang==='fr'?'FR':'ع'));
+  });
+  applyTranslations();
+  renderMenu();
+  renderCart();
+}
+
+function applyTranslations(){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(LANGS[currentLang][key]!==undefined) el.innerHTML = LANGS[currentLang][key];
+  });
+  document.querySelectorAll('#menuCats .cat-btn').forEach(b=>{
+    const cat = b.dataset.cat;
+    b.innerHTML = LANGS[currentLang][CAT_KEYS[cat]]||cat;
+  });
+  updateAccountBtn();
+}
+
+function updateAccountBtn(){
+  const btn = document.getElementById('accountBtn');
+  if(currentUser){
+    btn.innerHTML = `👤 ${currentUser.name.split(' ')[0]}`;
+  } else {
+    btn.innerHTML = t('nav_account');
+  }
+}
+
+// MENU RENDERING
+function buildMenuCats(){
+  const cont = document.getElementById('menuCats');
+  cont.innerHTML = '';
+  CATS.forEach(cat=>{
+    const btn = document.createElement('button');
+    btn.className = 'cat-btn'+(cat===selectedCat?' active':'');
+    btn.dataset.cat = cat;
+    btn.textContent = t(CAT_KEYS[cat]);
+    btn.onclick=()=>filterMenu(cat);
+    cont.appendChild(btn);
+  });
+}
+
+function filterMenu(cat){
+  selectedCat = cat;
+  document.querySelectorAll('#menuCats .cat-btn').forEach(b=>{
+    b.classList.toggle('active',b.dataset.cat===cat);
+  });
+  document.querySelectorAll('.menu-item').forEach(el=>{
+    el.classList.toggle('visible',cat==='all'||el.dataset.cat===cat);
+  });
+}
+
+function renderMenu(){
+  buildMenuCats();
+  const grid = document.getElementById('menuGrid');
+  grid.innerHTML = '';
+  MENU.forEach(item=>{
+    const sizeKeys = Object.keys(item.sizes);
+    const defaultSize = sizeKeys[0];
+    const div = document.createElement('div');
+    div.className = 'menu-item'+(selectedCat==='all'||item.cat===selectedCat?' visible':'');
+    div.dataset.cat = item.cat;
+    div.dataset.id = item.id;
+
+    const sizeBtns = sizeKeys.map((s,i)=>`
+      <button class="size-btn${i===0?' active':''}" data-size="${s}" data-price="${item.sizes[s]}" onclick="selectSize(this,${item.id})">
+        ${getSizeLabel(s)} – $${item.sizes[s].toFixed(2)}
+      </button>`).join('');
+
+    const addonBtns = ADDONS[currentLang].slice(0,3).map(a=>
+      `<button class="addon-btn" onclick="this.classList.toggle('active')">${a}</button>`
+    ).join('');
+
+    div.innerHTML = `
+      <div class="item-img">${item.emoji}</div>
+      <div class="item-body">
+        <div class="item-cat-tag">${t(CAT_KEYS[item.cat])}</div>
+        <div class="item-name">${item.name[currentLang]}</div>
+        <div class="item-desc">${item.desc[currentLang]}</div>
+        <div class="item-size-row">${sizeBtns}</div>
+        <div class="addons-row">${addonBtns}</div>
+        <div class="item-footer">
+          <div class="item-price" id="price-${item.id}">$${item.sizes[defaultSize].toFixed(2)}</div>
+          <button class="add-to-cart" onclick="addToCart(${item.id})">+ ${t('add_cart')}</button>
+        </div>
+      </div>`;
+    grid.appendChild(div);
+  });
+}
+
+function getSizeLabel(s){
+  const map={S:t('size_s'),M:t('size_m'),L:t('size_l'),One:t('size_one'),'One':t('size_one')};
+  return map[s]||s;
+}
+
+function selectSize(btn, itemId){
+  const row = btn.closest('.item-size-row');
+  row.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('price-'+itemId).textContent = '$'+parseFloat(btn.dataset.price).toFixed(2);
+}
+
+// CART
+function addToCart(itemId){
+  const item = MENU.find(m=>m.id===itemId);
+  const el = document.querySelector(`.menu-item[data-id="${itemId}"]`);
+  const activeSize = el.querySelector('.size-btn.active');
+  const size = activeSize.dataset.size;
+  const price = parseFloat(activeSize.dataset.price);
+  const activeAddons = [...el.querySelectorAll('.addon-btn.active')].map(b=>b.textContent.trim());
+  const addonCost = activeAddons.length*0.75;
+  const existing = cart.find(c=>c.id===itemId&&c.size===size);
+  if(existing){existing.qty++;}
+  else{cart.push({id:itemId,name:item.name,emoji:item.emoji,size,price:price+addonCost,addons:activeAddons,qty:1});}
+  updateCartBadge();
+  showToast(t('toast_added'));
+}
+
+function updateCartBadge(){
+  const total = cart.reduce((a,c)=>a+c.qty,0);
+  document.getElementById('cartCount').textContent = total;
+}
+
+function renderCart(){
+  const cont = document.getElementById('cartItems');
+  if(!cart.length){
+    cont.innerHTML = `<div class="cart-empty"><span class="cart-empty-icon">🛒</span><p>${t('cart_empty')}</p></div>`;
+    document.getElementById('cartTotal').textContent='$0.00';
+    return;
+  }
+  cont.innerHTML = cart.map(c=>`
+    <div class="cart-item">
+      <div class="cart-item-emoji">${c.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${c.name[currentLang]}</div>
+        <div class="cart-item-meta">${getSizeLabel(c.size)}${c.addons.length?' | '+c.addons.join(', '):''}</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty(${c.id},'${c.size}',-1)">−</button>
+          <span class="qty-num">${c.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${c.id},'${c.size}',1)">+</button>
+        </div>
+      </div>
+      <div class="cart-item-price">$${(c.price*c.qty).toFixed(2)}</div>
+    </div>`).join('');
+  const total = cart.reduce((a,c)=>a+c.price*c.qty,0);
+  document.getElementById('cartTotal').textContent = '$'+total.toFixed(2);
+}
+
+function changeQty(id,size,delta){
+  const idx = cart.findIndex(c=>c.id===id&&c.size===size);
+  if(idx<0)return;
+  cart[idx].qty+=delta;
+  if(cart[idx].qty<=0)cart.splice(idx,1);
+  updateCartBadge();
+  renderCart();
+}
+
+function openCart(){
+  renderCart();
+  document.getElementById('cartOverlay').classList.add('open');
+  document.getElementById('cartDrawer').classList.add('open');
+}
+function closeCart(){
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.getElementById('cartDrawer').classList.remove('open');
+}
+
+// CHECKOUT
+function openCheckout(){
+  closeCart();
+  checkoutStep=1;
+  document.getElementById('checkoutModal').classList.add('open');
+  renderCheckout();
+}
+function closeCheckout(){
+  document.getElementById('checkoutModal').classList.remove('open');
+}
+
+function renderCheckout(){
+  // Steps
+  ['step1El','step2El','step3El'].forEach((id,i)=>{
+    const el=document.getElementById(id);
+    el.classList.remove('active','done');
+    if(i+1===checkoutStep)el.classList.add('active');
+    else if(i+1<checkoutStep)el.classList.add('done');
+  });
+  const cont = document.getElementById('checkoutContent');
+  if(checkoutStep===1){
+    cont.innerHTML=`
+      <div class="form-group"><label class="form-label">${t('form_name')}</label><input class="form-input" type="text" id="co_name" value="${currentUser?currentUser.name:''}"></div>
+      <div class="form-group"><label class="form-label">${t('form_phone')}</label><input class="form-input" type="tel" id="co_phone"></div>
+      <div class="form-group"><label class="form-label">${t('form_address')}</label><input class="form-input" type="text" id="co_addr"></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">${t('form_city')}</label><input class="form-input" type="text" id="co_city"></div>
+        <div class="form-group"><label class="form-label">${t('form_zip')}</label><input class="form-input" type="text" id="co_zip"></div>
+      </div>
+      <div class="form-group"><label class="form-label">${t('notes')}</label><input class="form-input" type="text" id="co_notes" placeholder="..."></div>
+      <button class="form-btn" onclick="goStep(2)">${t('form_next')}</button>`;
+  }else if(checkoutStep===2){
+    const total = cart.reduce((a,c)=>a+c.price*c.qty,0).toFixed(2);
+    cont.innerHTML=`
+      <p style="color:var(--text-muted);font-size:.85rem;margin-bottom:1.2rem">${t('pay_card')}</p>
+      <div class="form-group"><label class="form-label">${t('pay_card_num')}</label><input class="form-input" type="text" placeholder="•••• •••• •••• ••••" maxlength="19"></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">${t('pay_expiry')}</label><input class="form-input" type="text" placeholder="MM/YY" maxlength="5"></div>
+        <div class="form-group"><label class="form-label">${t('pay_cvv')}</label><input class="form-input" type="text" placeholder="•••" maxlength="3"></div>
+      </div>
+      <div class="payment-icons"><div class="pay-icon">💳 VISA</div><div class="pay-icon">💳 Mastercard</div><div class="pay-icon">💳 AMEX</div><div class="pay-icon">📱 PayPal</div></div>
+      <div style="background:rgba(232,184,75,0.08);border:1px solid rgba(232,184,75,0.2);border-radius:10px;padding:1rem;margin:1rem 0;display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-weight:700">${t('cart_total')}</span>
+        <span style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--yellow)">$${total}</span>
+      </div>
+      <button class="form-btn" onclick="goStep(3)">${t('form_place')}</button>
+      <button class="back-btn" onclick="goStep(1)">${t('form_back')}</button>`;
+  }else{
+    const orderNum = Math.floor(Math.random()*90000)+10000;
+    cart=[];updateCartBadge();
+    cont.innerHTML=`
+      <div class="confirm-screen">
+        <span class="confirm-icon">🎉</span>
+        <div class="confirm-title">${t('confirm_title')}</div>
+        <p class="confirm-msg">${t('confirm_msg')}</p>
+        <div class="order-num">${t('order_label')} #${orderNum}</div>
+        <button class="form-btn" onclick="closeCheckout();document.querySelector('#menu').scrollIntoView()" style="margin-top:1.5rem">${t('go_home')}</button>
+      </div>`;
+  }
+}
+
+function goStep(n){checkoutStep=n;renderCheckout();}
+
+// AUTH
+function openAuth(){
+  document.getElementById('authModal').classList.add('open');
+  switchAuth('login');
+}
+function closeAuth(){document.getElementById('authModal').classList.remove('open');}
+function switchAuth(tab){
+  document.querySelectorAll('.auth-tab').forEach((b,i)=>b.classList.toggle('active',i===(tab==='login'?0:1)));
+  const cont = document.getElementById('authContent');
+  if(tab==='login'){
+    if(currentUser){
+      cont.innerHTML=`
+        <div style="text-align:center;padding:1.5rem 0">
+          <div style="font-size:3rem">👤</div>
+          <div style="font-size:1.1rem;font-weight:800;margin:.8rem 0">${t('welcome')}, ${currentUser.name}!</div>
+          <div style="color:var(--text-muted);font-size:.85rem;margin-bottom:1.5rem">${t('logged_in')} <strong>${currentUser.email}</strong></div>
+          <button class="form-btn" onclick="logoutUser()" style="background:rgba(255,255,255,0.07);border:1px solid var(--border)">${t('logout')}</button>
+        </div>`;
+      return;
+    }
+    cont.innerHTML=`
+      <div class="form-group"><label class="form-label">${t('login_email')}</label><input class="form-input" type="email" id="li_email"></div>
+      <div class="form-group"><label class="form-label">${t('login_pass')}</label><input class="form-input" type="password" id="li_pass"></div>
+      <button class="form-btn" onclick="doLogin()">${t('login_btn')}</button>`;
+  }else{
+    cont.innerHTML=`
+      <div class="form-group"><label class="form-label">${t('signup_name')}</label><input class="form-input" type="text" id="su_name"></div>
+      <div class="form-group"><label class="form-label">${t('signup_email')}</label><input class="form-input" type="email" id="su_email"></div>
+      <div class="form-group"><label class="form-label">${t('signup_pass')}</label><input class="form-input" type="password" id="su_pass"></div>
+      <button class="form-btn" onclick="doSignup()">${t('signup_btn')}</button>`;
+  }
+}
+
+function doLogin(){
+  const email = document.getElementById('li_email').value;
+  const pass = document.getElementById('li_pass').value;
+  if(!email||!pass){showToast('⚠️ Please fill all fields');return;}
+  currentUser={name:email.split('@')[0].charAt(0).toUpperCase()+email.split('@')[0].slice(1),email};
+  updateAccountBtn();
+  closeAuth();
+  showToast('👋 '+t('welcome')+', '+currentUser.name+'!');
+}
+function doSignup(){
+  const name = document.getElementById('su_name').value;
+  const email = document.getElementById('su_email').value;
+  const pass = document.getElementById('su_pass').value;
+  if(!name||!email||!pass){showToast('⚠️ Please fill all fields');return;}
+  currentUser={name,email};
+  updateAccountBtn();
+  closeAuth();
+  showToast('🎉 Account created!');
+}
+function logoutUser(){
+  currentUser=null;
+  updateAccountBtn();
+  closeAuth();
+  showToast('👋 Logged out!');
+}
+
+// TOAST
+let toastTimer;
+function showToast(msg){
+  const el = document.getElementById('toast');
+  el.textContent=msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove('show'),2500);
+}
+
+// NAV
+function toggleMobileNav(){
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+window.addEventListener('scroll',()=>{
+  document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>50);
+  document.querySelectorAll('section[id]').forEach(s=>{
+    const top=s.getBoundingClientRect().top;
+    if(top<=80&&top>-200){
+      document.querySelectorAll('.nav-links a').forEach(a=>{
+        a.classList.toggle('active',a.getAttribute('href')==='#'+s.id);
+      });
+    }
+  });
+});
+
+// CLOSE MODALS ON OVERLAY CLICK
+document.getElementById('checkoutModal').addEventListener('click',function(e){if(e.target===this)closeCheckout();});
+document.getElementById('authModal').addEventListener('click',function(e){if(e.target===this)closeAuth();});
+
+// INIT
+renderMenu();
+applyTranslations();
+</script>
+</body>
+</html>
